@@ -1,0 +1,7 @@
+name: "edit"
+version: "0.1.0"
+usage: "Interactively edit release values and upgrade using the existing chart"
+description: |
+  Interactively retrieves the latest values and chart info for a release,
+  opens an editor, and performs a helm upgrade with the edits.
+command: "$HELM_PLUGIN_DIR/edit.sh"
