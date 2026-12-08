@@ -1,7 +1,11 @@
 name: "edit"
-version: "0.1.0"
-usage: "Interactively edit release values and upgrade using the existing chart"
+version: "0.2.0"
+usage: "Edit the values of a release in $EDITOR and upgrade it with the same chart"
 description: |
-  Interactively retrieves the latest values and chart info for a release,
-  opens an editor, and performs a helm upgrade with the edits.
-command: "$HELM_PLUGIN_DIR/edit.sh"
+  Opens the user-supplied values of a release in $EDITOR, then upgrades the
+  release with the chart stored in the release itself (subcharts are refetched
+  at the versions pinned in its Chart.lock).
+command: "$HELM_PLUGIN_DIR/bin/helm-edit"
+hooks:
+  install: "$HELM_PLUGIN_DIR/install-binary.sh"
+  update: "rm -f $HELM_PLUGIN_DIR/bin/helm-edit && $HELM_PLUGIN_DIR/install-binary.sh"
