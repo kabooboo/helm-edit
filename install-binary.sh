@@ -13,5 +13,7 @@ case "$arch" in
 esac
 
 mkdir -p "$HELM_PLUGIN_DIR/bin"
-curl -fsSL -o "$bin" "https://github.com/kabooboo/helm-edit/releases/download/v${version}/helm-edit_${os}_${arch}"
+asset="helm-edit_${os}_${arch}"
+curl -fsSL -o "$bin" "https://github.com/kabooboo/helm-edit/releases/download/v${version}/${asset}" \
+  || gh release download "v${version}" -R kabooboo/helm-edit -p "$asset" -O "$bin" --clobber
 chmod +x "$bin"

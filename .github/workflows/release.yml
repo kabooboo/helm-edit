@@ -17,7 +17,8 @@ jobs:
           go-version-file: go.mod
       - run: go test ./...
       - name: Check tag matches plugin.yaml
-        run: grep -q "^version: \"${GITHUB_REF_NAME#v}\"$" plugin.yaml
+        run: |
+          grep -q "^version: \"${GITHUB_REF_NAME#v}\"$" plugin.yaml
       - name: Build and publish
         env:
           GH_TOKEN: ${{ github.token }}
