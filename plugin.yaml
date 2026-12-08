@@ -1,5 +1,5 @@
 name: "edit"
-version: "0.2.0"
+version: "0.2.1"
 usage: "Edit the values of a release in $EDITOR and upgrade it with the same chart"
 description: |
   Opens the user-supplied values of a release in $EDITOR, then upgrades the
